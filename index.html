@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shabnam Khan – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS & RESET
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --teal:        #004E64;
+  --teal-mid:    #006B8A;
+  --teal-light:  #E8F4F8;
+  --teal-glow:   rgba(0,78,100,.18);
+  --coral:       #FF6B6B;
+  --coral-light: #FFF0F0;
+  --dark:        #2B2D42;
+  --grey:        #7D8597;
+  --grey-light:  #B8C0CF;
+  --page-bg:     #EEF1F4;
+  --card-bg:     #FFFFFF;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,.07);
+  --shadow-md:   0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:   0 8px 36px rgba(0,0,0,.13);
+  --radius:      10px;
+  --font-head:   'Playfair Display', Georgia, serif;
+  --font-body:   'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  color: var(--dark);
+  min-height: 100vh;
+  padding: 36px 24px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAGE WRAPPER
+   ═══════════════════════════════════════════════════════════════ */
+.resume {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER BAND
+   ═══════════════════════════════════════════════════════════════ */
+.header {
+  background: var(--teal);
+  border-bottom: 3px solid rgba(255,255,255,.08);
+  padding: 42px 44px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before, .header::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+.header::before { width: 300px; height: 300px; top: -140px; left: -80px; }
+.header::after  { width: 200px; height: 200px; bottom: -100px; right: -60px; }
+
+.header__name {
+  font-family: var(--font-head);
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: .06em;
+  position: relative;
+  animation: fadeDown .6s cubic-bezier(.22,1,.36,1) both;
+}
+
+.header__tagline {
+  margin-top: 12px;
+  font-size: .82rem;
+  font-weight: 400;
+  color: rgba(255,255,255,.82);
+  letter-spacing: .04em;
+  line-height: 1.6;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  animation: fadeDown .6s .1s cubic-bezier(.22,1,.36,1) both;
+}
+.header__tagline .sep { opacity: .4; margin: 0 6px; }
+
+.header__contacts {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  position: relative;
+  animation: fadeDown .6s .22s cubic-bezier(.22,1,.36,1) both;
+}
+.header__contacts a, .header__contacts span {
+  color: rgba(255,255,255,.78);
+  font-size: .78rem;
+  text-decoration: none;
+  letter-spacing: .02em;
+  transition: color .2s;
+}
+.header__contacts a:hover { color: #fff; }
+.header__contacts .dot { opacity: .35; }
+.header__contacts .icon { margin-right: 4px; font-style: normal; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TWO-COLUMN BODY
+   ═══════════════════════════════════════════════════════════════ */
+.body {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 0;
+}
+
+.col--left {
+  padding: 34px 30px 34px 36px;
+  border-right: 1px solid #EDF0F3;
+}
+.col--right {
+  padding: 34px 32px 34px 28px;
+  background: linear-gradient(180deg, #FAFBFC 0%, #F7F9FB 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION RIBBON
+   ═══════════════════════════════════════════════════════════════ */
+.section { margin-bottom: 28px; }
+.section:last-child { margin-bottom: 0; }
+
+.section__ribbon {
+  background: var(--teal);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 5px 5px 0 0;
+  margin-left: -30px; margin-right: -30px;
+  position: relative;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,.12);
+}
+.col--right .section__ribbon { margin-left: -28px; margin-right: -32px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   SUMMARY / OBJECTIVE
+   ═══════════════════════════════════════════════════════════════ */
+.summary {
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--grey);
+  padding: 16px 0 4px;
+}
+.summary strong { color: var(--teal); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TRAINING ENTRY (replaces job entry)
+   ═══════════════════════════════════════════════════════════════ */
+.job { padding: 16px 0; position: relative; }
+.job + .job { border-top: 1px dashed var(--grey-light); }
+
+.job__top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.job__role {
+  font-size: .97rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.job__company {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--dark);
+}
+.job__meta {
+  font-size: .76rem;
+  color: var(--grey);
+  font-style: italic;
+  margin-top: 3px;
+}
+.job__meta .loc { margin-left: 10px; }
+.job__meta .loc::before { content: '•'; margin-right: 6px; opacity: .5; }
+
+.job__bullets { margin-top: 9px; padding-left: 16px; }
+.job__bullets li {
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--dark);
+  margin-bottom: 5px;
+  list-style: none;
+  position: relative;
+  padding-left: 14px;
+}
+.job__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.job__bullets li strong { color: var(--teal); }
+.job__bullets li .highlight { color: var(--coral); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT CARD
+   ═══════════════════════════════════════════════════════════════ */
+.project { padding: 14px 0 4px; }
+.project + .project { border-top: 1px dashed var(--grey-light); padding-top: 14px; }
+.project__head {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+.project__title { font-size: .93rem; font-weight: 600; color: var(--teal); }
+.project__tag {
+  font-size: .72rem;
+  background: var(--teal-light);
+  color: var(--teal-mid);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.project__desc {
+  font-size: .83rem;
+  color: var(--grey);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PILLS / TAGS
+   ═══════════════════════════════════════════════════════════════ */
+.sub-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin: 14px 0 7px;
+}
+.sub-label:first-of-type { margin-top: 12px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: .76rem;
+  font-weight: 500;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 4px 11px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,78,100,.1);
+  letter-spacing: .01em;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.pill:hover {
+  background: #D4EBF2;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--teal-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDUCATION
+   ═══════════════════════════════════════════════════════════════ */
+.edu { padding: 12px 0; }
+.edu + .edu { border-top: 1px solid #EDF0F3; }
+
+.edu__degree {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.edu__year {
+  font-size: .76rem;
+  color: var(--grey);
+  margin-left: 8px;
+}
+.edu__inst {
+  font-size: .79rem;
+  color: var(--dark);
+  font-style: italic;
+  margin-top: 2px;
+}
+.edu__score {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--coral);
+  background: var(--coral-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CERTIFICATIONS
+   ═══════════════════════════════════════════════════════════════ */
+.cert-list { padding-top: 10px; }
+.cert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 0;
+}
+.cert__arrow {
+  color: var(--coral);
+  font-size: .88rem;
+  line-height: 1.15;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cert__title {
+  font-size: .83rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+.cert__sub {
+  font-size: .76rem;
+  color: var(--grey);
+  margin-top: 1px;
+}
+.cert__badge {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--coral);
+  background: var(--coral-light);
+  padding: 1px 7px;
+  border-radius: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACHIEVEMENTS
+   ═══════════════════════════════════════════════════════════════ */
+.achievement {
+  background: linear-gradient(135deg, #FFF9F0 0%, #FFF5EC 100%);
+  border: 1px solid #FFE2C8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.achievement__icon { font-size: 1.1rem; flex-shrink: 0; }
+.achievement__title { font-size: .82rem; font-weight: 600; color: var(--dark); }
+.achievement__desc { font-size: .76rem; color: var(--grey); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  body { padding: 0; background: #fff; }
+  .resume { max-width: 100%; box-shadow: none; border-radius: 0; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .header::before, .header::after { display: none; }
+  .pill:hover { background: var(--teal-light); transform: none; box-shadow: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .body { grid-template-columns: 1fr; }
+  .col--left { border-right: none; border-bottom: 1px solid #EDF0F3; padding: 28px 24px; }
+  .col--right { padding: 24px; }
+  .section__ribbon { margin-left: -24px; margin-right: -24px; }
+  .col--right .section__ribbon { margin-left: -24px; margin-right: -24px; }
+  .header { padding: 32px 22px 28px; }
+  .header__name { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <!-- ─── HEADER ──────────────────────────────────────────────── -->
+  <header class="header">
+    <h1 class="header__name">SHABNAM KHAN</h1>
+    <p class="header__tagline">
+      Civil Engineering<span class="sep">|</span>
+      AutoCAD &amp; Autodesk Revit<span class="sep">|</span>
+      MS-Office<span class="sep">|</span>
+      Research &amp; Documentation<span class="sep">|</span>
+      Management &amp; Leadership
+    </p>
+    <div class="header__contacts">
+      <span><i class="icon">✉</i><a href="mailto:shabnamkhan423@gmail.com">shabnamkhan423@gmail.com</a></span>
+      <span class="dot">•</span>
+      <span><i class="icon">☎</i><span>+91 7219783800</span></span>
+      <span class="dot">•</span>
+      <span><i class="icon">📍</i><span>Chandrapur, Maharashtra</span></span>
+    </div>
+  </header>
+
+  <!-- ─── TWO-COLUMN BODY ─────────────────────────────────────── -->
+  <div class="body">
+
+    <!-- ════════ LEFT COLUMN ════════ -->
+    <div class="col--left">
+
+      <!-- Career Objective -->
+      <div class="section reveal">
+        <div class="section__ribbon">Career Objective</div>
+        <p class="summary">
+          Civil engineer with a strong academic foundation and a growing interest in the <strong>Management sector</strong>. Combines deep knowledge of <strong>engineering science</strong> with an innovative, assertive mindset — flexible in adapting to new challenges and driven to deliver results through structured thinking and continuous self-development.
+        </p>
+      </div>
+
+      <!-- Trainings & Certifications (main content, detailed like experience) -->
+      <div class="section reveal">
+        <div class="section__ribbon">Trainings &amp; Certifications</div>
+
+        <!-- Autodesk Revit -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Autodesk Revit</span>
+            <span class="job__company">G-TECHNOCAD</span>
+          </div>
+          <div class="job__meta">Jan 2025 – Present<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Upgrading skills to create and manage <strong>3D architectural models</strong>, applying materials, textures, lighting and shadow effects, and producing realistic renders and walkthroughs.</li>
+          </ul>
+        </div>
+
+        <!-- AutoCAD -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">AutoCAD</span>
+            <span class="job__company">G-TECHNOCAD</span>
+          </div>
+          <div class="job__meta">Sep 2024 – Dec 2024<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Developed proficiency in creating detailed <strong>2D and 3D drawings</strong> and models using various AutoCAD tools and features for civil engineering applications.</li>
+          </ul>
+        </div>
+
+        <!-- Ethics -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Ethics</span>
+            <span class="job__company">Self Study (through Books)</span>
+          </div>
+          <div class="job__meta">Nov 2023 – Dec 2023<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Studied moral principles, right and wrong conduct, and moral judgements — building the ability to identify and navigate <strong>ethical dilemmas</strong> in professional and social contexts.</li>
+          </ul>
+        </div>
+
+        <!-- Psychology -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Psychology</span>
+            <span class="job__company">Self Study (through Books)</span>
+          </div>
+          <div class="job__meta">Jul 2023 – Oct 2023<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Explored human mind and behaviour including mental processes, emotions, motivation, and social interaction — strengthening <strong>critical thinking</strong> and interpersonal communication skills.</li>
+          </ul>
+        </div>
+
+        <!-- Indian Economy -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Indian Economy</span>
+            <span class="job__company">Self Study (through Books)</span>
+          </div>
+          <div class="job__meta">Apr 2022 – Mar 2023<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Gained understanding of India's economic structure, key sectors (agriculture, industry), economic policies, and its role as a <strong>developing mixed economy</strong> in a global context.</li>
+          </ul>
+        </div>
+
+        <!-- Indian Constitution -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Indian Constitution</span>
+            <span class="job__company">Self Study (through Books)</span>
+          </div>
+          <div class="job__meta">Apr 2022 – Mar 2023<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Studied India's political framework — powers and responsibilities of government institutions, <strong>fundamental rights</strong>, and core principles of governance establishing India as a sovereign, democratic republic.</li>
+          </ul>
+        </div>
+
+        <!-- Internship -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">Site Internship</span>
+            <span class="job__company">Shree S.D. Mulani, Govt. Contractor</span>
+          </div>
+          <div class="job__meta">May 2019 – Jun 2019<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Acquired practical skills in <strong>residential building construction</strong> — learning site management, structural foundation techniques, and on-ground project execution under a government contractor.</li>
+          </ul>
+        </div>
+
+        <!-- MS-CIT -->
+        <div class="job">
+          <div class="job__top">
+            <span class="job__role">MS-CIT</span>
+            <span class="job__company">Maharashtra State Board</span>
+          </div>
+          <div class="job__meta">Apr 2014 – Jul 2014<span class="loc">Chandrapur</span></div>
+          <ul class="job__bullets">
+            <li>Completed the Maharashtra State Certificate in Information Technology with <span class="highlight">89% marks</span>, building foundational computer literacy and MS-Office proficiency.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Projects -->
+      <div class="section reveal">
+        <div class="section__ribbon">Key Projects</div>
+
+        <div class="project">
+          <div class="project__head">
+            <span class="project__title">Bond Performance of Reinforced Bars in Fiber Reinforced Concrete</span>
+            <span class="project__tag">Research</span>
+            <span class="project__tag">Dec 2019 – Mar 2020</span>
+          </div>
+          <p class="project__desc">
+            Led a group of 8 members in a final-year research project studying the bond performance of reinforced bars embedded in fiber reinforced concrete with optimum replacement of lime sludge with cement. The study was published in the <strong>International Journal of Engineering and Technology</strong> by ESRSA Publications.
+          </p>
+        </div>
+
+      </div>
+
+    </div><!-- /col--left -->
+
+    <!-- ════════ RIGHT COLUMN ════════ -->
+    <div class="col--right">
+
+      <!-- Skills -->
+      <div class="section reveal">
+        <div class="section__ribbon">Technical Skills</div>
+
+        <div class="sub-label">Design &amp; Modelling</div>
+        <div class="pills">
+          <span class="pill">AutoCAD</span>
+          <span class="pill">Autodesk Revit</span>
+          <span class="pill">3D Modelling</span>
+          <span class="pill">2D Drafting</span>
+        </div>
+
+        <div class="sub-label">Productivity</div>
+        <div class="pills">
+          <span class="pill">MS-Office</span>
+          <span class="pill">MS-CIT Certified</span>
+        </div>
+
+        <div class="sub-label">Communication</div>
+        <div class="pills">
+          <span class="pill">English (Spoken)</span>
+          <span class="pill">English (Written)</span>
+        </div>
+      </div>
+
+      <!-- Domain Skills -->
+      <div class="section reveal">
+        <div class="section__ribbon">Domain Skills</div>
+        <div class="pills" style="margin-top:12px;">
+          <span class="pill">Structural Analysis</span>
+          <span class="pill">Site Management</span>
+          <span class="pill">Research &amp; Publication</span>
+          <span class="pill">Team Leadership</span>
+          <span class="pill">Documentation</span>
+          <span class="pill">Critical Thinking</span>
+          <span class="pill">Ethics &amp; Governance</span>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="section reveal">
+        <div class="section__ribbon">Education</div>
+
+        <div class="edu">
+          <div><span class="edu__degree">B.E. Civil Engineering</span><span class="edu__year">2020</span></div>
+          <div class="edu__inst">Ballarpur Institute of Technology</div>
+          <span class="edu__score">CGPA 9.50 / 10</span>
+        </div>
+
+        <div class="edu">
+          <div><span class="edu__degree">HSC – Science (XII)</span><span class="edu__year">2016</span></div>
+          <div class="edu__inst">Vidya Vihar Convent High School &amp; Jr College</div>
+          <span class="edu__score">72.62%</span>
+        </div>
+
+        <div class="edu">
+          <div><span class="edu__degree">SSC (Class X)</span><span class="edu__year">2014</span></div>
+          <div class="edu__inst">Vidya Vihar Convent High School &amp; Jr College</div>
+          <span class="edu__score">91.60%</span>
+        </div>
+      </div>
+
+      <!-- Extra Curricular -->
+      <div class="section reveal">
+        <div class="section__ribbon">Extra Curricular</div>
+        <div class="cert-list">
+          <div class="cert">
+            <span class="cert__arrow">▸</span>
+            <div>
+              <div class="cert__title">Research Team Lead</div>
+              <div class="cert__sub">Led a group of 8 members to successfully publish a research paper in the International Journal of Engineering and Technology.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="section reveal">
+        <div class="section__ribbon">Achievements</div>
+
+        <div class="achievement">
+          <span class="achievement__icon">🏅</span>
+          <div>
+            <div class="achievement__title">Certificate of Merit</div>
+            <div class="achievement__desc">Awarded for academic excellence with CGPA 9.57 in final year of graduation.</div>
+          </div>
+        </div>
+
+        <div class="achievement">
+          <span class="achievement__icon">📄</span>
+          <div>
+            <div class="achievement__title">Published Research Paper</div>
+            <div class="achievement__desc">Co-authored study on fiber reinforced concrete — published in ESRSA International Journal of Engineering &amp; Technology.</div>
+          </div>
+        </div>
+
+        <div class="achievement">
+          <span class="achievement__icon">💻</span>
+          <div>
+            <div class="achievement__title">MS-CIT – 89%</div>
+            <div class="achievement__desc">Completed Maharashtra State computer proficiency certification with distinction.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /col--right -->
+
+  </div><!-- /body -->
+</div><!-- /resume -->
+
+<!-- ─── SCROLL REVEAL JS ────────────────────────────────────────── -->
+<script>
+(() => {
+  const els = document.querySelectorAll('.reveal');
+  const io  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  els.forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+    io.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
